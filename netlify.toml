@@ -1,0 +1,26 @@
+# Eyelook.in — static single-page site, no build step required.
+[build]
+  publish = "."
+  command = ""
+
+# Serve the website at the root URL without renaming the source file.
+[[redirects]]
+  from = "/"
+  to = "/eyelook-website.html"
+  status = 200
+
+# Unknown paths show the store page (with a real 404 status for search engines)
+# instead of Netlify's generic "Page not found" screen.
+[[redirects]]
+  from = "/*"
+  to = "/eyelook-website.html"
+  status = 404
+
+# Baseline security headers for every response.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), interest-cohort=()"
